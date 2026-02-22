@@ -11,7 +11,7 @@ public class FloatStatistics implements Statistics<BigDecimal> {
     private BigDecimal sum = BigDecimal.ZERO;
 
     @Override
-    public void add(BigDecimal value) {
+    public synchronized void add(BigDecimal value) {
         count++;
         if (min == null || value.compareTo(min) < 0) min = value;
         if (max == null || value.compareTo(max) > 0) max = value;
@@ -19,12 +19,12 @@ public class FloatStatistics implements Statistics<BigDecimal> {
     }
 
     @Override
-    public void printShort() {
+    public synchronized void printShort() {
         System.out.println("Floats count: " + count);
     }
 
     @Override
-    public void printFull() {
+    public synchronized void printFull() {
         if (count == 0) return;
         System.out.println("Floats:");
         System.out.println(" count = " + count);

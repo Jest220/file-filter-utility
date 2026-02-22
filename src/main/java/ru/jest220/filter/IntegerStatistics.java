@@ -12,7 +12,7 @@ public class IntegerStatistics implements Statistics<BigInteger> {
     private BigInteger sum = BigInteger.ZERO;
 
     @Override
-    public void add(BigInteger value) {
+    public synchronized void add(BigInteger value) {
         count++;
         if (min == null || value.compareTo(min) < 0) min = value;
         if (max == null || value.compareTo(max) > 0) max = value;
@@ -20,12 +20,12 @@ public class IntegerStatistics implements Statistics<BigInteger> {
     }
 
     @Override
-    public void printShort() {
+    public synchronized void printShort() {
         System.out.println("Integers count: " + count);
     }
 
     @Override
-    public void printFull() {
+    public synchronized void printFull() {
         if (count == 0) return;
         System.out.println("Integers:");
         System.out.println(" count = " + count);

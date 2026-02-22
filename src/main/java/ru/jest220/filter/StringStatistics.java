@@ -7,7 +7,7 @@ public class StringStatistics implements Statistics<String> {
     private Integer maxLength = null;
 
     @Override
-    public void add(String value) {
+    public synchronized void add(String value) {
         count++;
         int len = value.length();
         if (minLength == null || len < minLength) minLength = len;
@@ -15,12 +15,12 @@ public class StringStatistics implements Statistics<String> {
     }
 
     @Override
-    public void printShort() {
+    public synchronized void printShort() {
         System.out.println("Strings count: " + count);
     }
 
     @Override
-    public void printFull() {
+    public synchronized void printFull() {
         if (count == 0) return;
         System.out.println("Strings:");
         System.out.println(" count = " + count);

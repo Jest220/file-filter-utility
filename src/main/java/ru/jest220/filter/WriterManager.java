@@ -21,7 +21,7 @@ public class WriterManager {
         return new BufferedWriter(new FileWriter(path.toFile(), args.isAppend()));
     }
 
-    public void write(DataType type, String value) throws IOException {
+    public synchronized void write(DataType type, String value) throws IOException {
         switch (type) {
             case INTEGER:
                 if (intWriter == null)
